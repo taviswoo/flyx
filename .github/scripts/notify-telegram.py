@@ -150,8 +150,7 @@ def build_message(version: str, repo: str, changelog_path: str, sha: str) -> str
         "\n\n"
         f'🔗 <a href="{html.escape(release_url, quote=True)}">GitHub Release</a> · '
         f'<a href="{html.escape(docs_base + "/changelog", quote=True)}">更新日志</a> · '
-        f'<a href="{html.escape(docs_base + "/demo/", quote=True)}">在线演示</a> · '
-        '<a href="https://t.me/flyx_chat">交流群</a>'
+        f'<a href="{html.escape(docs_base + "/demo/", quote=True)}">在线演示</a>'
     )
     trunc_note = "\n… 更多改动请查看完整更新日志"
 
