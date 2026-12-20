@@ -430,7 +430,7 @@ jobs:
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHANNEL_ID || '@flyx_notify' }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHANNEL_ID }}
         run: |
           python3 .github/scripts/notify-telegram.py \
             "${{ needs.check-version.outputs.version }}" \

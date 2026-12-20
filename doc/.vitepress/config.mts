@@ -12,9 +12,9 @@ export default defineConfig({
     logo: "/logo.png",
     nav: [
       { text: "指南", link: "/guide/getting-started" },
-      { text: "在线演示", link: "https://kure29.github.io/flyx/demo/" },
+      { text: "在线演示", link: "https://taviswoo.github.io/flyx/demo/" },
       { text: "更新日志", link: "/changelog" },
-      { text: "下载", link: "https://github.com/kure29/flyx/releases" },
+      { text: "下载", link: "https://github.com/taviswoo/flyx/releases" },
     ],
     sidebar: [
       {
@@ -73,14 +73,13 @@ export default defineConfig({
         text: "帮助",
         items: [
           { text: "常见问题", link: "/guide/faq" },
-          { text: "在线演示", link: "https://kure29.github.io/flyx/demo/" },
-      { text: "更新日志", link: "/changelog" },
+          { text: "在线演示", link: "https://taviswoo.github.io/flyx/demo/" },
+          { text: "更新日志", link: "/changelog" },
         ],
       },
     ],
     socialLinks: [
-      { icon: "github", link: "https://github.com/kure29/flyx" },
-      { icon: "telegram", link: "https://t.me/flyx_chat" },
+      { icon: "github", link: "https://github.com/taviswoo/flyx" },
     ],
     search: { provider: "local" },
     outline: { level: [2, 3], label: "本页目录" },
