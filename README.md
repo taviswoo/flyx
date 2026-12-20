@@ -8,16 +8,16 @@
 
 在一个面板里统一管理服务器、多内核节点、中转线路、订阅分发与轻量多用户。
 
-[![Release](https://img.shields.io/github/v/release/kure29/flyx?style=flat-square&color=111827)](https://github.com/kure29/flyx/releases)
-[![License](https://img.shields.io/github/license/kure29/flyx?style=flat-square&color=2563eb)](LICENSE)
+此仓库由 taviswoo 独立维护，基于原 FLYX 项目。安装包和镜像从本仓库发布；原项目署名及许可见 [NOTICE](NOTICE)。
+
+[![Release](https://img.shields.io/github/v/release/taviswoo/flyx?style=flat-square&color=111827)](https://github.com/taviswoo/flyx/releases)
+[![License](https://img.shields.io/github/license/taviswoo/flyx?style=flat-square&color=2563eb)](LICENSE)
 [![Go](https://img.shields.io/badge/Go-1.25-00ADD8?style=flat-square&logo=go&logoColor=white)](go-backend/go.mod)
 [![React](https://img.shields.io/badge/React-Vite%20%2B%20Tailwind-61DAFB?style=flat-square&logo=react&logoColor=111827)](vite-frontend/package.json)
-[![Telegram 频道](https://img.shields.io/badge/Telegram-更新频道-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/flyx_notify)
-[![Telegram 交流群](https://img.shields.io/badge/Telegram-交流群-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/flyx_chat)
 
 **简体中文** · [English](README_EN.md)
 
-[🚀 在线演示（支持管理员/用户双视角）](https://kure29.github.io/flyx/demo/) · [📖 使用文档](https://kure29.github.io/flyx/) · [⚡ 快速上手](https://kure29.github.io/flyx/guide/getting-started) · [📦 下载发布](https://github.com/kure29/flyx/releases)
+[🚀 在线演示（支持管理员/用户双视角）](https://taviswoo.github.io/flyx/demo/) · [📖 使用文档](https://taviswoo.github.io/flyx/) · [⚡ 快速上手](https://taviswoo.github.io/flyx/guide/getting-started) · [📦 下载发布](https://github.com/taviswoo/flyx/releases)
 
 <br />
 
@@ -77,12 +77,12 @@
 ### 1. 安装面板（需要 Docker）
 
 ```bash
-curl -L https://github.com/kure29/flyx/releases/latest/download/panel_install.sh -o panel_install.sh && chmod +x panel_install.sh && ./panel_install.sh
+curl -L https://github.com/taviswoo/flyx/releases/latest/download/panel_install.sh -o panel_install.sh && chmod +x panel_install.sh && ./panel_install.sh
 ```
 
 选择 `1. 安装面板`，安装完成后访问 `http://<服务器IP>:6366`：
 - 默认账号：`admin_user` / `admin_user`（首次登录会引导修改用户名与密码）
-- 自 3.11.1 起，安装末尾可为自己的域名配置 HTTPS，使用 Caddy 自动申请和续期证书，或提供自有证书。已有面板可通过脚本的 `5. 配置 / 管理 HTTPS` 开启。[安装指南](https://kure29.github.io/flyx/guide/install)
+- 自 3.11.1 起，安装末尾可为自己的域名配置 HTTPS，使用 Caddy 自动申请和续期证书，或提供自有证书。已有面板可通过脚本的 `5. 配置 / 管理 HTTPS` 开启。[安装指南](https://taviswoo.github.io/flyx/guide/install)
 - 后续可在面板 **设置 → 系统与升级** 中检查更新并一键升级
 
 ### 2. 接入服务器（Node Agent）
@@ -91,17 +91,17 @@ curl -L https://github.com/kure29/flyx/releases/latest/download/panel_install.sh
 
 ### 3. 在线体验
 
-无需安装，直接打开 **[FLYX 在线演示](https://kure29.github.io/flyx/demo/)** —— 演示站支持右下角一键切换 **管理员 / 普通用户** 视角与 **中英文界面**（数据为浏览器端示例，刷新即还原）。
+无需安装，直接打开 **[FLYX 在线演示](https://taviswoo.github.io/flyx/demo/)** —— 演示站支持右下角一键切换 **管理员 / 普通用户** 视角与 **中英文界面**（数据为浏览器端示例，刷新即还原）。
 
 ---
 
 ## 📚 文档导航
 
-完整文档见 **[使用文档](https://kure29.github.io/flyx/)**：
+完整文档见 **[使用文档](https://taviswoo.github.io/flyx/)**：
 
-- 入门：[基本概念](https://kure29.github.io/flyx/guide/concepts) · [快速上手](https://kure29.github.io/flyx/guide/getting-started) · [安装面板](https://kure29.github.io/flyx/guide/install) · [安装 Agent](https://kure29.github.io/flyx/guide/agent) · [服务器设置](https://kure29.github.io/flyx/guide/servers) · [升级指南](https://kure29.github.io/flyx/guide/upgrade)
-- 节点与中转：[内核与协议](https://kure29.github.io/flyx/guide/kernels) · [新建入站](https://kure29.github.io/flyx/guide/nodes) · [导入节点](https://kure29.github.io/flyx/guide/import) · [对接中转](https://kure29.github.io/flyx/guide/relay) · [延迟与回程](https://kure29.github.io/flyx/guide/latency)
-- 订阅与运维：[订阅与节点组](https://kure29.github.io/flyx/guide/subscription) · [凭据与流量限额](https://kure29.github.io/flyx/guide/subscription-users) · [公开状态页](https://kure29.github.io/flyx/guide/status-page) · [通知与备份](https://kure29.github.io/flyx/guide/backup) · [常见问题](https://kure29.github.io/flyx/guide/faq)
+- 入门：[基本概念](https://taviswoo.github.io/flyx/guide/concepts) · [快速上手](https://taviswoo.github.io/flyx/guide/getting-started) · [安装面板](https://taviswoo.github.io/flyx/guide/install) · [安装 Agent](https://taviswoo.github.io/flyx/guide/agent) · [服务器设置](https://taviswoo.github.io/flyx/guide/servers) · [升级指南](https://taviswoo.github.io/flyx/guide/upgrade)
+- 节点与中转：[内核与协议](https://taviswoo.github.io/flyx/guide/kernels) · [新建入站](https://taviswoo.github.io/flyx/guide/nodes) · [导入节点](https://taviswoo.github.io/flyx/guide/import) · [对接中转](https://taviswoo.github.io/flyx/guide/relay) · [延迟与回程](https://taviswoo.github.io/flyx/guide/latency)
+- 订阅与运维：[订阅与节点组](https://taviswoo.github.io/flyx/guide/subscription) · [凭据与流量限额](https://taviswoo.github.io/flyx/guide/subscription-users) · [公开状态页](https://taviswoo.github.io/flyx/guide/status-page) · [通知与备份](https://taviswoo.github.io/flyx/guide/backup) · [常见问题](https://taviswoo.github.io/flyx/guide/faq)
 
 ---
 

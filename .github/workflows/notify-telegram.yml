@@ -25,7 +25,7 @@ jobs:
       - name: Push to Telegram Channel
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHANNEL_ID || '@flyx_notify' }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHANNEL_ID }}
         run: |
           ARGS=("${{ inputs.version }}" "${{ github.repository }}" --sha "${{ github.sha }}")
           if [ "${{ inputs.dry_run }}" = "true" ]; then

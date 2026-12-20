@@ -208,7 +208,7 @@ def main() -> int:
     parser.add_argument("--changelog", default="doc/changelog.md", help="Path to changelog")
     parser.add_argument(
         "--chat-id",
-        default=os.environ.get("TELEGRAM_CHAT_ID", "@flyx_notify"),
+        default=os.environ.get("TELEGRAM_CHAT_ID", ""),
         help="Telegram channel username or chat ID",
     )
     parser.add_argument("--dry-run", action="store_true", help="Print message without sending")
@@ -225,7 +225,10 @@ def main() -> int:
         print("::notice::TELEGRAM_BOT_TOKEN 未配置，跳过 Telegram 频道推送")
         return 0
 
-    chat_id = (args.chat_id or "@flyx_notify").strip()
+    chat_id = (args.chat_id or "").strip()
+    if not chat_id:
+        print("::notice::TELEGRAM_CHANNEL_ID 未配置，跳过 Telegram 频道推送")
+        return 0
     send_telegram(token, chat_id, msg)
     return 0
 
