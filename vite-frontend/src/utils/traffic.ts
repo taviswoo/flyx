@@ -5,6 +5,19 @@ export type TrafficUnit = "MB" | "GB" | "TB" | "PB";
 export const MIB = 1024 * 1024;
 export const GIB = 1024 * MIB;
 
+/** Apply the server's billing rule to the current period's [down, up] counters. */
+export function billedTrafficBytes(
+  month?: [number, number],
+  calculation?: unknown,
+): number {
+  if (!month) return 0;
+  const [down, up] = month;
+  if (calculation === "max") return Math.max(down || 0, up || 0);
+  if (calculation === "up") return up || 0;
+  if (calculation === "down") return down || 0;
+  return (down || 0) + (up || 0);
+}
+
 export const TRAFFIC_UNIT_MIB: Record<TrafficUnit, number> = {
   MB: 1,
   GB: 1024,

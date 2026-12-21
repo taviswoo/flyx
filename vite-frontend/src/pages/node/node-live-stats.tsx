@@ -1,7 +1,8 @@
 import type { NodeSystemInfo } from "@/pages/node/system-info";
+import type { TrafficCalc } from "@/pages/node/types";
 
 import { useI18n } from "@/i18n";
-import { formatTrafficShort } from "@/utils/traffic";
+import { billedTrafficBytes, formatTrafficShort } from "@/utils/traffic";
 
 const capacity = (used?: number, total?: number) =>
   total
@@ -17,6 +18,7 @@ export function NodeLiveStats({
   info,
   month,
   resetDay,
+  trafficCalc,
   variant,
 }: {
   info: NodeSystemInfo | null;
@@ -24,6 +26,7 @@ export function NodeLiveStats({
   month?: [number, number];
   /** Custom traffic reset day (1-31; 0 or 1 = calendar month). */
   resetDay?: number;
+  trafficCalc?: TrafficCalc;
   variant: "row" | "footer";
 }) {
   const { t } = useI18n();
@@ -31,7 +34,7 @@ export function NodeLiveStats({
   const down = info ? (info.netInSpeed ?? info.downloadSpeed) : undefined;
   const rate = (v?: number) =>
     v === undefined ? "—" : `${formatTrafficShort(v)}/s`;
-  const total = month ? formatTrafficShort(month[0] + month[1]) : "—";
+  const total = month ? formatTrafficShort(billedTrafficBytes(month, trafficCalc)) : "—";
   const hasCustomReset = Boolean(resetDay && resetDay > 1);
   const periodLabel = hasCustomReset ? t("本周期") : t("本月");
   const periodHint = hasCustomReset
