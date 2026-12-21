@@ -54,14 +54,14 @@ func ghMirrorRepos() map[string]bool {
 		"metacubex/meta-rules-dat":     true,
 		"blackmatrix7/ios_rule_script": true,
 	}
-// Older scripts may still ask for the original project's release URLs.
+	// Older scripts may still ask for the original project's release URLs.
 	for _, repo := range legacyGithubRepos {
 		repos[strings.ToLower(repo)] = true
 	}
 	return repos
 }
 
-// legacyGithubRepos are other names this project's repository has had.
+// legacyGithubRepos are release sources used before this fork.
 var legacyGithubRepos = []string{"kure29/flyx", "seren233/flyx"}
 
 var ghMirrorSegment = regexp.MustCompile(`^[A-Za-z0-9._-]+$`)
