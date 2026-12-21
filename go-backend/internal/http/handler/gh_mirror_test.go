@@ -41,9 +41,12 @@ func fakeGitHubMirrorUpstream(t *testing.T, down *atomic.Bool) map[string]*atomi
 			http.Redirect(w, r, "/blob/gost-amd64", http.StatusFound)
 		case "/blob/gost-amd64":
 			_, _ = w.Write([]byte("agent-binary"))
-		// A moved repository: GitHub sends old URLs on.
+		// Legacy release URLs may redirect to the current repository.
 		case "/seren233/flyx/releases/download/3.3.6/gost-amd64", "/seren233/flyx/releases/latest":
-			w.Header().Set("Location", "http://"+r.Host+strings.Replace(r.URL.Path, "/seren233/", "/kure29/", 1))
+			w.Header().Set("Location", "http://"+r.Host+strings.Replace(r.URL.Path, "/seren233/", "/taviswoo/", 1))
+			w.WriteHeader(http.StatusMovedPermanently)
+		case "/kure29/flyx/releases/download/3.3.6/gost-amd64", "/kure29/flyx/releases/latest":
+			w.Header().Set("Location", "http://"+r.Host+strings.Replace(r.URL.Path, "/kure29/", "/taviswoo/", 1))
 			w.WriteHeader(http.StatusMovedPermanently)
 		case "/taviswoo/flyx/releases/latest":
 			w.Header().Set("Location", "https://github.com/taviswoo/flyx/releases/tag/3.9.0")
