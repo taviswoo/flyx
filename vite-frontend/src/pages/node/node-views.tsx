@@ -11,6 +11,7 @@ import { nodeRegionFlag } from "@/pages/node/region";
 import { type Node, type RemoteUsageNode } from "@/pages/node/types";
 import { Checkbox } from "@/shadcn-bridge/heroui/checkbox";
 import { Chip } from "@/shadcn-bridge/heroui/chip";
+import { billedTrafficBytes } from "@/utils/traffic";
 
 export type NodeViewMode = "cards" | "table" | "list";
 export type NodeGroupMode = "none" | "group" | "region";
@@ -54,10 +55,8 @@ function gbText(bytes: number): string {
   return `${gb >= 100 ? Math.round(gb) : gb.toFixed(1)} GB`;
 }
 
-export function getNodeMonthBytes(month?: [number, number]): number {
-  if (!month) return 0;
-
-  return (month[0] || 0) + (month[1] || 0);
+export function getNodeMonthBytes(node: Node, month?: [number, number]): number {
+  return billedTrafficBytes(month, node.trafficCalc);
 }
 
 export function getNodeQuotaUsage(
@@ -65,15 +64,7 @@ export function getNodeQuotaUsage(
   month?: [number, number],
 ): { used: string; total: string; pct: number } | null {
   if (!node.trafficQuotaGb || !month) return null;
-  const [down, up] = month;
-  const used =
-    node.trafficCalc === "max"
-      ? Math.max(up, down)
-      : node.trafficCalc === "up"
-        ? up
-        : node.trafficCalc === "down"
-          ? down
-          : up + down;
+  const used = getNodeMonthBytes(node, month);
   const total = node.trafficQuotaGb * 2 ** 30;
 
   return {
@@ -228,7 +219,7 @@ const NodeCardBody = memo(function NodeCardBody({
     { label: t("磁盘"), value: info?.diskUsage },
   ];
 
-  const monthTotalBytes = getNodeMonthBytes(month);
+  const monthTotalBytes = getNodeMonthBytes(node, month);
   const inboundCount = biz?.inbounds ?? 0;
   const tunnelCount = biz?.tunnels ?? 0;
 
@@ -372,8 +363,8 @@ const NodeCardBody = memo(function NodeCardBody({
                 {quota
                   ? `${t("配额")} ${quota.used} / ${quota.total}`
                   : month
-                    ? `${t("本月")} ${bytesShort(monthTotalBytes)}`
-                    : `${t("本月")} —`}
+                    ? `${t(node.trafficResetDay && node.trafficResetDay > 1 ? "本周期" : "本月")} ${bytesShort(monthTotalBytes)}`
+                    : `${t(node.trafficResetDay && node.trafficResetDay > 1 ? "本周期" : "本月")} —`}
               </span>
               <span className="shrink-0 text-default-400">
                 {info && (up !== undefined || down !== undefined)
@@ -597,7 +588,7 @@ export function NodeTable({
                   {quota
                     ? `${quota.used} / ${quota.total}`
                     : month
-                      ? bytesShort(getNodeMonthBytes(month))
+                      ? bytesShort(getNodeMonthBytes(node, month))
                       : "—"}
                 </td>
                 <td

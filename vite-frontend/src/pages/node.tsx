@@ -1599,8 +1599,8 @@ export default function NodePage({
           );
         case "traffic_desc":
           return (
-            getNodeMonthBytes(monthTraffic[String(b.id)]) -
-            getNodeMonthBytes(monthTraffic[String(a.id)])
+            getNodeMonthBytes(b, monthTraffic[String(b.id)]) -
+            getNodeMonthBytes(a, monthTraffic[String(a.id)])
           );
         case "latency_asc": {
           const la = getNodePrimaryLatencyMs(a) ?? Number.POSITIVE_INFINITY;
@@ -1663,7 +1663,7 @@ export default function NodePage({
         offline++;
       }
       if (nodeNeedsAttention(n, m)) attention++;
-      totalMonthBytes += getNodeMonthBytes(m);
+      totalMonthBytes += getNodeMonthBytes(n, m);
       const biz = bizCounts.get(n.id);
 
       if (biz) {

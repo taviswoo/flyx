@@ -11,6 +11,7 @@ import { getNodeExpiryMeta, SortableItem } from "@/pages/node/helpers";
 import { NodeLiveStats } from "@/pages/node/node-live-stats";
 import { formatUptime } from "@/pages/node/format";
 import { nodeRegionFlag } from "@/pages/node/region";
+import { billedTrafficBytes } from "@/utils/traffic";
 
 export interface NodeRowActions {
   toggleSelect: (id: number) => void;
@@ -182,6 +183,7 @@ const NodeRowContent = memo(function NodeRowContent({
             info={online ? (node.systemInfo ?? null) : null}
             month={month}
             resetDay={node.trafficResetDay}
+            trafficCalc={node.trafficCalc}
             variant="footer"
           />
         ) : undefined
@@ -199,6 +201,7 @@ const NodeRowContent = memo(function NodeRowContent({
               info={online ? (node.systemInfo ?? null) : null}
               month={month}
               resetDay={node.trafficResetDay}
+              trafficCalc={node.trafficCalc}
               variant="row"
             />
           )}
@@ -278,15 +281,7 @@ function quotaUsage(
   month?: [number, number],
 ): { used: string; total: string; pct: number } | null {
   if (!node.trafficQuotaGb || !month) return null;
-  const [down, up] = month;
-  const used =
-    node.trafficCalc === "max"
-      ? Math.max(up, down)
-      : node.trafficCalc === "up"
-        ? up
-        : node.trafficCalc === "down"
-          ? down
-          : up + down;
+  const used = billedTrafficBytes(month, node.trafficCalc);
   const total = node.trafficQuotaGb * 2 ** 30;
 
   return {

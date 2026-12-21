@@ -44,7 +44,7 @@ import {
 import { t as translateStatic, useI18n } from "@/i18n";
 import { nodeRegionFlag } from "@/pages/node/region";
 import { Button } from "@/shadcn-bridge/heroui/button";
-import { formatTraffic } from "@/utils/traffic";
+import { billedTrafficBytes, formatTraffic } from "@/utils/traffic";
 
 const DAY = 86400000;
 const SOON = 3 * DAY;
@@ -485,8 +485,8 @@ export function AdminOverview() {
 
   const up = inbounds.reduce((acc, i) => acc + i.uploadBytes, 0);
   const down = inbounds.reduce((acc, i) => acc + i.downloadBytes, 0);
-  const serverMonthBytes = Object.values(monthTraffic).reduce(
-    (acc, pair) => acc + (pair?.[0] ?? 0) + (pair?.[1] ?? 0),
+  const serverMonthBytes = nodes.reduce(
+    (acc, node) => acc + billedTrafficBytes(monthTraffic[String(node.id)], node.trafficCalc),
     0,
   );
   const top = [...inbounds]
@@ -810,7 +810,7 @@ export function AdminOverview() {
                   const upStatus = n.status === 1;
                   const ip = String(n.serverIpV4 || n.serverIp || "");
                   const pair = monthTraffic[String(n.id)];
-                  const monthBytes = pair ? (pair[0] || 0) + (pair[1] || 0) : 0;
+                  const monthBytes = billedTrafficBytes(pair, n.trafficCalc);
                   const inCount = inboundCountByNode.get(n.id) ?? 0;
                   const ms = upStatus ? nodeLatencyMs(n) : undefined;
 
